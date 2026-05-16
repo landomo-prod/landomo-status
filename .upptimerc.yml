@@ -1,0 +1,76 @@
+owner: landomo-prod
+repo: landomo-status
+
+sites:
+  - name: Frontend
+    url: https://alpha.landomo.cz
+    expectedStatusCodes:
+      - 200
+      - 301
+      - 302
+    maxResponseTime: 5000
+    tags:
+      - frontend
+
+  - name: Search
+    url: https://alpha.landomo.cz/api/v1/health
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 3000
+    tags:
+      - search
+
+  - name: Listing freshness
+    url: https://alpha.landomo.cz/api/v1/health/freshness
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 3000
+    tags:
+      - freshness
+    # 503 when max(observed_at) is older than 60min for the primary country (CZ).
+    # Endpoint must be implemented — see status/README.md "Required endpoints".
+
+  - name: Notifications
+    url: https://alpha.landomo.cz/api/v1/health/notifications
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 3000
+    tags:
+      - notifications
+    # Nginx must proxy this to the notification service /health on lpbrowse.
+    # See status/README.md "Required endpoints".
+
+status-website:
+  cname: status.landomo.com
+  name: Landomo Status
+  introTitle: Landomo platform status
+  introMessage: |
+    Real-time health of Landomo's user-facing services. Probed every 5 minutes from multiple regions via GitHub Actions.
+
+    Landomo publishes committed **RTO ≤ 8 h** and **RPO ≤ 5 min** (scrape data) / **RPO 0** (user data, per-role `synchronous_commit=on`). Effective 2026-05-15, reviewed quarterly — see [Reliability commitments](./RELIABILITY).
+  logoUrl: https://landomo.com/logo.svg
+  navbar:
+    - title: Status
+      href: /
+    - title: Reliability commitments
+      href: /RELIABILITY
+    - title: GitHub
+      href: https://github.com/landomo-prod/landomo-status
+
+notifications:
+  - type: slack
+    channel: landomo-alerts
+    webhookUrl: $SLACK_WEBHOOK_URL
+
+assignees:
+  - samuel-seidel
+
+# Probe cadence: GitHub Actions schedule (every 5 min) defined in .github/workflows/uptime.yml.
+# Downtime budget per site before flag flips: 1 failed probe → degraded (yellow); 2 consecutive → down (red).
+i18n:
+  isUp: Operational
+  isDown: Down
+  isDegraded: Degraded
+  incidents: Incidents
+  incidentReports: Incident reports
+  allSystemsOperational: All systems operational
