@@ -7,6 +7,11 @@ service after a disaster) and **RPO** (how much data we accept losing). Each
 number is bounded by configured infrastructure and validated by a periodic
 rehearsal. Both are reviewed quarterly.
 
+## On-call
+
+Current rotation window: **2026-05-18 → 2026-08-17** (13 weeks, primary + secondary, weekly handoff Monday 10:00 Europe/Berlin). Public ICS subscription:
+`https://raw.githubusercontent.com/landomo-prod/landomo-infra/main/landomo-infra/oncall/rotation.ics` (assumes repo is public; otherwise mirror to the Upptime Pages site). Schedule table and source: [`oncall/rotation.md`](../oncall/rotation.md) · [`oncall/rotation.yml`](../oncall/rotation.yml).
+
 ## Definitions
 
 - **RTO (Recovery Time Objective)** — wall-clock time from a declared disaster
